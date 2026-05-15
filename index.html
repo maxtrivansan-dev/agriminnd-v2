@@ -1,0 +1,800 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4ef;--bg2:#ffffff;--bg3:#eeedea;
+  --text:#1a1a18;--text2:#5f5e5a;--text3:#9c9a92;
+  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);
+  --green:#1d9e75;--green-bg:#e1f5ee;--green-text:#0f6e56;
+  --blue:#378add;--blue-bg:#e6f1fb;--blue-text:#185fa5;
+  --amber:#ba7517;--amber-bg:#faeeda;--amber-text:#854f0b;
+  --red:#e24b4a;--red-bg:#fcebeb;--red-text:#a32d2d;
+  --purple:#7f77dd;--purple-bg:#eeedfe;--purple-text:#534ab7;
+  --coral:#d85a30;--pink:#d4537e;
+  --yellow:#c8a800;--yellow-bg:#fef9e0;--yellow-text:#7a6200;
+  --r-md:8px;--r-lg:12px
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1a;--bg2:#242422;--bg3:#2c2c2a;
+    --text:#e8e6de;--text2:#9c9a92;--text3:#636158;
+    --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.18);
+    --green-bg:#04342c;--green-text:#9fe1cb;
+    --blue-bg:#042c53;--blue-text:#b5d4f4;
+    --amber-bg:#412402;--amber-text:#fac775;
+    --red-bg:#501313;--red-text:#f7c1c1;
+    --purple-bg:#26215c;--purple-text:#cecbf6;
+    --yellow-bg:#2a2200;--yellow-text:#f5d060
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);padding:1rem}
+.container{max-width:760px;margin:0 auto}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding:1rem 1.25rem;background:var(--bg2);border-radius:var(--r-lg);border:0.5px solid var(--border)}
+.logo{width:42px;height:42px;background:var(--green-bg);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.header-text h1{font-size:17px;font-weight:600}
+.header-text p{font-size:12px;color:var(--text2);margin-top:1px}
+.live-pill{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green-text);font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.section-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+.alert-area{margin-bottom:1rem}
+.alert{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:var(--r-md);font-size:12.5px;margin-bottom:6px}
+.alert.warn{background:var(--amber-bg);color:var(--amber-text);border:0.5px solid rgba(186,117,23,.3)}
+.alert.ok{background:var(--green-bg);color:var(--green-text);border:0.5px solid rgba(29,158,117,.3)}
+.alert.err{background:var(--red-bg);color:var(--red-text);border:0.5px solid rgba(226,75,74,.3)}
+.sensor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:1.5rem}
+.sensor-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:14px;position:relative;overflow:hidden}
+.sensor-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.sensor-card.ph::after{background:#1d9e75}
+.sensor-card.tds::after{background:#378add}
+.sensor-card.jarak::after{background:#ba7517}
+.sensor-card.suhuair::after{background:#d85a30}
+.sensor-card.cahaya::after{background:#c8a800}
+.sensor-card.dhtsuhu::after{background:#d4537e}
+.sensor-card.dhthum::after{background:#7f77dd}
+.sensor-lbl{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.sensor-val{font-size:24px;font-weight:600;color:var(--text);line-height:1.1}
+.sensor-unit{font-size:11px;color:var(--text3);margin-top:2px}
+.sensor-bar{height:3px;border-radius:2px;background:var(--border);margin-top:10px;overflow:hidden}
+.sensor-bar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+
+/* PZEM section */
+.pzem-section{margin-bottom:1.5rem}
+.pzem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.pzem-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:14px;position:relative;overflow:hidden;transition:border-color .2s}
+.pzem-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.pzem-card.voltage::after{background:#378add}
+.pzem-card.current::after{background:#d85a30}
+.pzem-card.power::after{background:#7f77dd}
+.pzem-card.energy::after{background:#1d9e75}
+.pzem-card.freq::after{background:#ba7517}
+.pzem-card.pf::after{background:#d4537e}
+.pzem-lbl{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.pzem-val{font-size:22px;font-weight:600;color:var(--text);line-height:1.1}
+.pzem-unit{font-size:11px;color:var(--text3);margin-top:2px}
+.pzem-status{font-size:10px;font-weight:600;margin-top:6px;display:inline-block;padding:2px 7px;border-radius:10px}
+.pzem-status.ok{background:var(--green-bg);color:var(--green-text)}
+.pzem-status.warn{background:var(--amber-bg);color:var(--amber-text)}
+.pzem-status.err{background:var(--red-bg);color:var(--red-text)}
+
+/* CHART pengeluaran */
+.chart-section{margin-bottom:1.5rem}
+.chart-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:1.25rem}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.chart-title{font-size:14px;font-weight:600;color:var(--text)}
+.chart-subtitle{font-size:12px;color:var(--text2);margin-top:2px}
+.tariff-row{display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.tariff-label{font-size:12px;color:var(--text2)}
+.tariff-input{background:var(--bg3);border:0.5px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;padding:4px 8px;width:110px}
+.cost-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1rem}
+.cost-box{background:var(--bg3);border-radius:var(--r-md);padding:12px;text-align:center}
+.cost-box-label{font-size:11px;color:var(--text3);margin-bottom:4px}
+.cost-box-val{font-size:17px;font-weight:600;color:var(--text)}
+.cost-box-val.green{color:var(--green)}
+.cost-box-val.amber{color:var(--amber)}
+.cost-box-val.blue{color:var(--blue)}
+.chart-wrap{position:relative;height:200px;width:100%}
+canvas.mainchart{width:100%!important;height:200px!important}
+.chart-legend{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+/* MODE */
+.mode-section{margin-bottom:1.5rem}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{flex:1;padding:10px 14px;border-radius:var(--r-md);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .15s}
+.mode-btn.active-auto{background:var(--green-bg);border-color:rgba(29,158,117,.4);color:var(--green-text)}
+.mode-btn.active-manual{background:var(--blue-bg);border-color:rgba(55,138,221,.4);color:var(--blue-text)}
+.mode-info{font-size:12px;color:var(--text2);margin-top:8px;padding:9px 12px;background:var(--bg3);border-radius:var(--r-md);display:flex;align-items:flex-start;gap:6px}
+
+/* RELAY */
+.relay-section{margin-bottom:1.5rem}
+.relay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px}
+.relay-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;display:flex;align-items:center;gap:13px;transition:border-color .2s}
+.relay-card.relay-on{border-color:rgba(29,158,117,.35)}
+.relay-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .2s}
+.relay-icon.on{background:var(--green-bg);color:var(--green-text)}
+.relay-icon.off{background:var(--bg3);color:var(--text3)}
+.relay-info{flex:1;min-width:0}
+.relay-name{font-size:13px;font-weight:500;color:var(--text)}
+.relay-desc{font-size:11px;color:var(--text2);margin-top:2px}
+.relay-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:4px;display:inline-block}
+.relay-badge.on{background:var(--green-bg);color:var(--green-text)}
+.relay-badge.off{background:var(--bg3);color:var(--text3)}
+.relay-toggle{position:relative;width:38px;height:22px;flex-shrink:0}
+.relay-toggle input{opacity:0;width:0;height:0}
+.relay-slider{position:absolute;cursor:pointer;inset:0;border-radius:11px;background:var(--border2);transition:background .2s}
+.relay-slider::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.relay-toggle input:checked+.relay-slider{background:var(--green)}
+.relay-toggle input:checked+.relay-slider::after{transform:translateX(16px)}
+.relay-toggle.disabled{opacity:.45;pointer-events:none}
+
+/* AI */
+.ai-section{margin-bottom:1.5rem}
+.ai-tabs{display:flex;gap:6px;margin-bottom:12px}
+.ai-tab{flex:1;padding:9px 12px;border-radius:var(--r-md);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.ai-tab.active-fruit{background:var(--amber-bg);border-color:rgba(186,117,23,.4);color:var(--amber-text)}
+.ai-tab.active-disease{background:var(--purple-bg);border-color:rgba(127,119,221,.4);color:var(--purple-text)}
+.ai-panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:1.25rem}
+.ai-panel-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.ai-panel-sub{font-size:12px;color:var(--text2);margin-bottom:1rem}
+.upload-area{border:1.5px dashed var(--border2);border-radius:var(--r-md);padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:1rem;position:relative}
+.upload-area:hover{border-color:var(--green);background:var(--green-bg)}
+.upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:32px;color:var(--text3);margin-bottom:6px}
+.upload-label{font-size:13px;font-weight:500;color:var(--text2)}
+.upload-hint{font-size:11px;color:var(--text3);margin-top:3px}
+.img-preview-wrap{position:relative;border-radius:var(--r-md);overflow:hidden;margin-bottom:1rem;border:0.5px solid var(--border);display:none}
+.img-preview-wrap img{width:100%;max-height:280px;object-fit:cover;display:block}
+.img-preview-wrap .clear-btn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:white;border:none;border-radius:20px;padding:4px 10px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.canvas-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.detect-btn{width:100%;padding:11px;border-radius:var(--r-md);border:none;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.detect-btn.fruit{background:var(--amber);color:white}
+.detect-btn.disease{background:var(--purple);color:white}
+.detect-btn:disabled{opacity:.55;cursor:not-allowed}
+.detect-btn:not(:disabled):hover{opacity:.88}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-area{margin-top:1rem}
+.result-box{border-radius:var(--r-md);padding:1rem;border:0.5px solid var(--border)}
+.result-header{font-size:12px;font-weight:600;color:var(--text3);margin-bottom:10px}
+.result-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.result-item:last-child{border-bottom:none;padding-bottom:0}
+.result-class{flex:1;font-size:13px;font-weight:500;color:var(--text);text-transform:capitalize}
+.result-conf{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;flex-shrink:0}
+.conf-high{background:var(--green-bg);color:var(--green-text)}
+.conf-mid{background:var(--amber-bg);color:var(--amber-text)}
+.conf-low{background:var(--red-bg);color:var(--red-text)}
+.result-bar-wrap{width:80px}
+.result-bar{height:5px;border-radius:3px;background:var(--border);overflow:hidden}
+.result-bar-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.no-result{text-align:center;padding:1.5rem;font-size:13px;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.summary-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:10px}
+.summary-badge.matang{background:var(--green-bg);color:var(--green-text)}
+.summary-badge.belum{background:var(--amber-bg);color:var(--amber-text)}
+.summary-badge.sakit{background:var(--red-bg);color:var(--red-text)}
+.summary-badge.sehat{background:var(--green-bg);color:var(--green-text)}
+.summary-badge.tidak-diketahui{background:var(--bg3);color:var(--text3)}
+.error-box{background:var(--red-bg);color:var(--red-text);border:0.5px solid rgba(226,75,74,.3);border-radius:var(--r-md);padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.footer{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text3);padding:1rem 1.25rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r-lg)}
+.footer .time-val{color:var(--text);font-weight:500}
+.refresh-badge{margin-left:auto;font-size:11px;color:var(--text3)}
+@media(max-width:480px){
+  .sensor-grid{grid-template-columns:repeat(2,1fr)}
+  .relay-grid{grid-template-columns:1fr}
+  .ai-tabs{flex-direction:column}
+  .pzem-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">🍈</div>
+    <div class="header-text">
+      <h1>Hidroponik Melon</h1>
+      <p>Dashboard Monitor & Kontrol IoT — ESP32</p>
+    </div>
+    <div class="live-pill"><span class="live-dot"></span><span>Live</span></div>
+  </div>
+
+  <div class="alert-area" id="alert-area"></div>
+
+  <!-- SENSOR -->
+  <div class="section-label">Data Sensor</div>
+  <div class="sensor-grid">
+    <div class="sensor-card ph">
+      <div class="sensor-lbl"><i class="ti ti-flask"></i> pH Air</div>
+      <div class="sensor-val" id="v-ph">—</div>
+      <div class="sensor-unit">nilai pH (ideal: 5.5–7.0)</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-ph" style="background:#1d9e75"></div></div>
+    </div>
+    <div class="sensor-card tds">
+      <div class="sensor-lbl"><i class="ti ti-droplet"></i> TDS Nutrisi</div>
+      <div class="sensor-val" id="v-tds">—</div>
+      <div class="sensor-unit">ppm (ideal: 800–1200)</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-tds" style="background:#378add"></div></div>
+    </div>
+    <div class="sensor-card jarak">
+      <div class="sensor-lbl"><i class="ti ti-ruler"></i> Level Air</div>
+      <div class="sensor-val" id="v-jarak">—</div>
+      <div class="sensor-unit">cm dari sensor</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-jarak" style="background:#ba7517"></div></div>
+    </div>
+    <div class="sensor-card suhuair">
+      <div class="sensor-lbl"><i class="ti ti-temperature"></i> Suhu Air</div>
+      <div class="sensor-val" id="v-suhu-air">—</div>
+      <div class="sensor-unit">°C (ideal: 18–26°C)</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-suhu-air" style="background:#d85a30"></div></div>
+    </div>
+    <div class="sensor-card cahaya">
+      <div class="sensor-lbl"><i class="ti ti-sun"></i> Cahaya</div>
+      <div class="sensor-val" id="v-cahaya">—</div>
+      <div class="sensor-unit">lux</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-cahaya" style="background:#ba7517"></div></div>
+    </div>
+    <div class="sensor-card dhtsuhu">
+      <div class="sensor-lbl"><i class="ti ti-thermometer"></i> Suhu Udara</div>
+      <div class="sensor-val" id="v-dht-suhu">—</div>
+      <div class="sensor-unit">°C — DHT22</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-dht-suhu" style="background:#d4537e"></div></div>
+    </div>
+    <div class="sensor-card dhthum">
+      <div class="sensor-lbl"><i class="ti ti-cloud"></i> Kelembaban</div>
+      <div class="sensor-val" id="v-dht-hum">—</div>
+      <div class="sensor-unit">% RH — DHT22</div>
+      <div class="sensor-bar"><div class="sensor-bar-fill" id="b-dht-hum" style="background:#7f77dd"></div></div>
+    </div>
+  </div>
+
+  <!-- PZEM -->
+  <div class="pzem-section">
+    <div class="section-label">Monitoring Listrik — PZEM-004T</div>
+    <div class="pzem-grid">
+      <div class="pzem-card voltage">
+        <div class="pzem-lbl"><i class="ti ti-bolt"></i> Tegangan</div>
+        <div class="pzem-val" id="v-voltage">—</div>
+        <div class="pzem-unit">Volt (nominal: 220V)</div>
+        <span class="pzem-status" id="s-voltage">—</span>
+      </div>
+      <div class="pzem-card current">
+        <div class="pzem-lbl"><i class="ti ti-current-ac"></i> Arus</div>
+        <div class="pzem-val" id="v-current">—</div>
+        <div class="pzem-unit">Ampere</div>
+        <span class="pzem-status" id="s-current">—</span>
+      </div>
+      <div class="pzem-card power">
+        <div class="pzem-lbl"><i class="ti ti-gauge"></i> Daya</div>
+        <div class="pzem-val" id="v-power">—</div>
+        <div class="pzem-unit">Watt (aktif)</div>
+        <span class="pzem-status" id="s-power">—</span>
+      </div>
+      <div class="pzem-card energy">
+        <div class="pzem-lbl"><i class="ti ti-battery-charging"></i> Energi</div>
+        <div class="pzem-val" id="v-energy">—</div>
+        <div class="pzem-unit">kWh (total sesi)</div>
+        <span class="pzem-status" id="s-energy">—</span>
+      </div>
+      <div class="pzem-card freq">
+        <div class="pzem-lbl"><i class="ti ti-wave-sine"></i> Frekuensi</div>
+        <div class="pzem-val" id="v-freq">—</div>
+        <div class="pzem-unit">Hz (nominal: 50Hz)</div>
+        <span class="pzem-status" id="s-freq">—</span>
+      </div>
+      <div class="pzem-card pf">
+        <div class="pzem-lbl"><i class="ti ti-math-function"></i> Power Factor</div>
+        <div class="pzem-val" id="v-pf">—</div>
+        <div class="pzem-unit">cosφ (ideal: ≥0.95)</div>
+        <span class="pzem-status" id="s-pf">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART PENGELUARAN LISTRIK -->
+  <div class="chart-section">
+    <div class="section-label">Estimasi Pengeluaran Listrik</div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title" style="display:flex;align-items:center;gap:7px"><i class="ti ti-receipt" style="color:var(--amber)"></i> Grafik Biaya Listrik Harian</div>
+          <div class="chart-subtitle">Estimasi berdasarkan konsumsi daya aktual PZEM</div>
+        </div>
+      </div>
+      <div class="tariff-row">
+        <span class="tariff-label">Tarif PLN (Rp/kWh):</span>
+        <input class="tariff-input" type="number" id="tariff-input" value="1444" min="100" max="5000" step="1" oninput="updateCostCalc()"/>
+        <span style="font-size:11px;color:var(--text3)">(default: Rp 1.444 — R-1/900VA)</span>
+      </div>
+      <div class="cost-summary">
+        <div class="cost-box">
+          <div class="cost-box-label">Biaya Jam Ini</div>
+          <div class="cost-box-val green" id="cost-hour">Rp 0</div>
+        </div>
+        <div class="cost-box">
+          <div class="cost-box-label">Estimasi Harian</div>
+          <div class="cost-box-val amber" id="cost-day">Rp 0</div>
+        </div>
+        <div class="cost-box">
+          <div class="cost-box-label">Estimasi Bulanan</div>
+          <div class="cost-box-val blue" id="cost-month">Rp 0</div>
+        </div>
+        <div class="cost-box">
+          <div class="cost-box-label">Daya Rata-rata</div>
+          <div class="cost-box-val" id="cost-avg-power">0 W</div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="cost-chart" class="mainchart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#7f77dd"></div> Daya (W)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1d9e75"></div> Biaya Akumulatif (Rp)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE -->
+  <div class="mode-section">
+    <div class="section-label">Mode Kontrol</div>
+    <div class="mode-btns">
+      <button class="mode-btn active-auto" id="btn-auto" onclick="setMode('auto')"><i class="ti ti-robot"></i> Otomatis</button>
+      <button class="mode-btn" id="btn-manual" onclick="setMode('manual')"><i class="ti ti-hand-finger"></i> Manual</button>
+    </div>
+    <div class="mode-info" id="mode-info">
+      <i class="ti ti-info-circle"></i>
+      <span id="mode-info-text">Mode <b>Otomatis</b>: Relay dikendalikan sistem berdasarkan nilai sensor. Tombol relay dinonaktifkan.</span>
+    </div>
+  </div>
+
+  <!-- RELAY -->
+  <div class="relay-section">
+    <div class="section-label">Status Relay</div>
+    <div class="relay-grid">
+      <div class="relay-card" id="card-r1">
+        <div class="relay-icon off" id="icon-r1"><i class="ti ti-windmill"></i></div>
+        <div class="relay-info">
+          <div class="relay-name">CH1 — Pompa Sirkulasi</div>
+          <div class="relay-desc">Sirkulasi nutrisi & air ke tanaman</div>
+          <span class="relay-badge off" id="badge-r1">OFF</span>
+        </div>
+        <label class="relay-toggle disabled" id="lbl-r1">
+          <input type="checkbox" id="chk-r1" onchange="toggleRelay(0,this.checked)"/>
+          <span class="relay-slider"></span>
+        </label>
+      </div>
+      <div class="relay-card" id="card-r2">
+        <div class="relay-icon off" id="icon-r2"><i class="ti ti-droplet-half-2"></i></div>
+        <div class="relay-info">
+          <div class="relay-name">CH2 — Pompa Nutrisi</div>
+          <div class="relay-desc">Dosing TDS otomatis ke tangki</div>
+          <span class="relay-badge off" id="badge-r2">OFF</span>
+        </div>
+        <label class="relay-toggle disabled" id="lbl-r2">
+          <input type="checkbox" id="chk-r2" onchange="toggleRelay(1,this.checked)"/>
+          <span class="relay-slider"></span>
+        </label>
+      </div>
+      <div class="relay-card" id="card-r3">
+        <div class="relay-icon off" id="icon-r3"><i class="ti ti-wind"></i></div>
+        <div class="relay-info">
+          <div class="relay-name">CH3 — Kipas Ventilasi</div>
+          <div class="relay-desc">Mengontrol suhu udara greenhouse</div>
+          <span class="relay-badge off" id="badge-r3">OFF</span>
+        </div>
+        <label class="relay-toggle disabled" id="lbl-r3">
+          <input type="checkbox" id="chk-r3" onchange="toggleRelay(2,this.checked)"/>
+          <span class="relay-slider"></span>
+        </label>
+      </div>
+      <div class="relay-card" id="card-r4">
+        <div class="relay-icon off" id="icon-r4"><i class="ti ti-bulb"></i></div>
+        <div class="relay-info">
+          <div class="relay-name">CH4 — Lampu Grow</div>
+          <div class="relay-desc">Pencahayaan tambahan tanaman</div>
+          <span class="relay-badge off" id="badge-r4">OFF</span>
+        </div>
+        <label class="relay-toggle disabled" id="lbl-r4">
+          <input type="checkbox" id="chk-r4" onchange="toggleRelay(3,this.checked)"/>
+          <span class="relay-slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="ai-section">
+    <div class="section-label">Deteksi AI — Computer Vision</div>
+    <div class="ai-tabs">
+      <button class="ai-tab active-fruit" id="tab-fruit" onclick="switchTab('fruit')"><i class="ti ti-search"></i> Kematangan Buah</button>
+      <button class="ai-tab" id="tab-disease" onclick="switchTab('disease')"><i class="ti ti-leaf"></i> Penyakit Daun</button>
+    </div>
+    <div class="ai-panel" id="panel-fruit">
+      <div class="ai-panel-title"><i class="ti ti-search" style="color:var(--amber)"></i> Deteksi Kematangan Buah Melon</div>
+      <div class="ai-panel-sub">Upload foto buah melon untuk mendeteksi tingkat kematangannya menggunakan AI</div>
+      <div class="upload-area" id="upload-fruit" ondragover="handleDrag(event,'fruit')" ondragleave="handleDragLeave(event,'fruit')" ondrop="handleDrop(event,'fruit')">
+        <input type="file" accept="image/*" onchange="handleFile(event,'fruit')"/>
+        <div class="upload-icon"><i class="ti ti-photo-up"></i></div>
+        <div class="upload-label">Klik atau seret foto buah melon</div>
+        <div class="upload-hint">JPG, PNG, WEBP — Maks. 10MB</div>
+      </div>
+      <div class="img-preview-wrap" id="preview-fruit">
+        <img id="img-fruit" src="" alt="Preview buah"/>
+        <canvas id="canvas-fruit" class="canvas-overlay"></canvas>
+        <button class="clear-btn" onclick="clearImage('fruit')"><i class="ti ti-x"></i> Hapus</button>
+      </div>
+      <button class="detect-btn fruit" id="btn-fruit" onclick="detect('fruit')" disabled>
+        <div class="spinner" id="spin-fruit"></div>
+        <i class="ti ti-sparkles" id="ico-fruit"></i> Deteksi Kematangan
+      </button>
+      <div class="result-area" id="result-fruit"></div>
+    </div>
+    <div class="ai-panel" id="panel-disease" style="display:none">
+      <div class="ai-panel-title"><i class="ti ti-leaf" style="color:var(--purple)"></i> Deteksi Penyakit Daun Melon</div>
+      <div class="ai-panel-sub">Upload foto daun melon untuk mendeteksi kemungkinan penyakit menggunakan AI</div>
+      <div class="upload-area" id="upload-disease" ondragover="handleDrag(event,'disease')" ondragleave="handleDragLeave(event,'disease')" ondrop="handleDrop(event,'disease')">
+        <input type="file" accept="image/*" onchange="handleFile(event,'disease')"/>
+        <div class="upload-icon"><i class="ti ti-photo-up"></i></div>
+        <div class="upload-label">Klik atau seret foto daun melon</div>
+        <div class="upload-hint">JPG, PNG, WEBP — Maks. 10MB</div>
+      </div>
+      <div class="img-preview-wrap" id="preview-disease">
+        <img id="img-disease" src="" alt="Preview daun"/>
+        <canvas id="canvas-disease" class="canvas-overlay"></canvas>
+        <button class="clear-btn" onclick="clearImage('disease')"><i class="ti ti-x"></i> Hapus</button>
+      </div>
+      <button class="detect-btn disease" id="btn-disease" onclick="detect('disease')" disabled>
+        <div class="spinner" id="spin-disease"></div>
+        <i class="ti ti-sparkles" id="ico-disease"></i> Deteksi Penyakit Daun
+      </button>
+      <div class="result-area" id="result-disease"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <i class="ti ti-calendar"></i>
+    <span>Tanggal: <span class="time-val" id="v-tanggal">—</span></span>
+    <i class="ti ti-clock" style="margin-left:10px"></i>
+    <span>Waktu: <span class="time-val" id="v-waktu">—</span></span>
+    <span class="refresh-badge" id="v-refresh">Refresh: 0.0s lalu</span>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const FIREBASE_HOST="https://melon-90d5c-default-rtdb.asia-southeast1.firebasedatabase.app";
+const FIREBASE_AUTH="Tq9h05HXs91mIvIevX8WpjQtFyDl1lvGnaSTjVYR";
+const ROBOFLOW_KEY="q4UPgFhZpQTxmloM5WA9";
+const API_FRUIT="https://serverless.roboflow.com/melon-az4ls/1";
+const API_DISEASE="https://serverless.roboflow.com/cnn-melon/3";
+const TDS_MIN=800,TDS_MAX=1200,KIPAS_ON=32,KIPAS_OFF=29;
+const DUMMY_MODE=false;
+
+let mode="auto",relays=[false,false,false,false],lastRefreshTime=Date.now();
+let dummyTDS=600,dummyTDSNaik=true,dummyDosing=false,dummyDosingStart=0;
+
+const aiState={
+  fruit:{file:null,base64:null,imgEl:null,naturalW:0,naturalH:0},
+  disease:{file:null,base64:null,imgEl:null,naturalW:0,naturalH:0}
+};
+
+// PZEM state
+let pzemData={voltage:220,current:1.2,power:220,energy_kwh:0.5,frequency:50,power_factor:0.95};
+let powerHistory=[];
+let costAccum=[];
+let chartLabels=[];
+let costChart=null;
+const MAX_HIST=24;
+
+function isDark(){return window.matchMedia('(prefers-color-scheme:dark)').matches}
+
+function initChart(){
+  const ctx=document.getElementById('cost-chart').getContext('2d');
+  const now=new Date();
+  for(let i=MAX_HIST-1;i>=0;i--){
+    const t=new Date(now-i*5*60*1000);
+    chartLabels.push(t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0'));
+    powerHistory.push(0);
+    costAccum.push(0);
+  }
+  const textColor=isDark()?'rgba(200,198,192,0.7)':'rgba(90,90,85,0.8)';
+  const gridColor=isDark()?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.07)';
+  costChart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:chartLabels,
+      datasets:[
+        {label:'Daya (W)',data:[...powerHistory],borderColor:'#7f77dd',backgroundColor:'rgba(127,119,221,0.12)',tension:0.4,yAxisID:'y',pointRadius:2,pointHoverRadius:4,borderWidth:2,fill:true},
+        {label:'Biaya Akumulatif (Rp)',data:[...costAccum],borderColor:'#1d9e75',backgroundColor:'rgba(29,158,117,0.1)',tension:0.4,yAxisID:'y2',pointRadius:2,pointHoverRadius:4,borderWidth:2,fill:true}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){if(ctx.datasetIndex===0)return' Daya: '+ctx.parsed.y.toFixed(1)+' W';return' Biaya: Rp '+Math.round(ctx.parsed.y).toLocaleString('id-ID')}}}},
+      scales:{
+        x:{ticks:{color:textColor,font:{size:10},maxTicksLimit:8},grid:{color:gridColor}},
+        y:{position:'left',ticks:{color:'#7f77dd',font:{size:10},callback:v=>v+'W'},grid:{color:gridColor}},
+        y2:{position:'right',ticks:{color:'#1d9e75',font:{size:10},callback:v=>'Rp'+Math.round(v/1000)+'k'},grid:{display:false}}
+      }
+    }
+  });
+}
+
+function updateChartData(power){
+  const tariff=parseFloat(document.getElementById('tariff-input').value)||1444;
+  const intervalHours=5/60;
+  const costThisInterval=(power/1000)*intervalHours*tariff;
+  const prevCost=costAccum.length>0?costAccum[costAccum.length-1]:0;
+  const now=new Date();
+  const lbl=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  chartLabels.push(lbl);powerHistory.push(parseFloat(power.toFixed(2)));costAccum.push(parseFloat((prevCost+costThisInterval).toFixed(2)));
+  if(chartLabels.length>MAX_HIST){chartLabels.shift();powerHistory.shift();costAccum.shift();}
+  if(costChart){costChart.data.labels=[...chartLabels];costChart.data.datasets[0].data=[...powerHistory];costChart.data.datasets[1].data=[...costAccum];costChart.update('none');}
+}
+
+function updateCostCalc(){
+  const tariff=parseFloat(document.getElementById('tariff-input').value)||1444;
+  const power=pzemData.power||0;
+  const avgPower=powerHistory.length>0?powerHistory.reduce((a,b)=>a+b,0)/powerHistory.length:power;
+  const costPerHour=(avgPower/1000)*tariff;
+  const costPerDay=costPerHour*24;
+  const costPerMonth=costPerDay*30;
+  document.getElementById('cost-hour').textContent='Rp '+Math.round(costPerHour).toLocaleString('id-ID');
+  document.getElementById('cost-day').textContent='Rp '+Math.round(costPerDay).toLocaleString('id-ID');
+  document.getElementById('cost-month').textContent='Rp '+Math.round(costPerMonth).toLocaleString('id-ID');
+  document.getElementById('cost-avg-power').textContent=avgPower.toFixed(1)+' W';
+}
+
+function renderPzem(d){
+  const fmt=(id,v,dec)=>{document.getElementById(id).textContent=v.toFixed(dec)};
+  fmt('v-voltage',d.voltage,1);
+  fmt('v-current',d.current,3);
+  fmt('v-power',d.power,1);
+  fmt('v-energy',d.energy_kwh,3);
+  fmt('v-freq',d.frequency,1);
+  fmt('v-pf',d.power_factor,2);
+
+  const setStatus=(id,cls,text)=>{const el=document.getElementById(id);el.className='pzem-status '+cls;el.textContent=text};
+  if(d.voltage>=207&&d.voltage<=231)setStatus('s-voltage','ok','Normal');
+  else if(d.voltage>=195&&d.voltage<=240)setStatus('s-voltage','warn','Tegangan Batas');
+  else setStatus('s-voltage','err','Tegangan Abnormal');
+
+  if(d.current<=5)setStatus('s-current','ok','Aman');
+  else if(d.current<=8)setStatus('s-current','warn','Tinggi');
+  else setStatus('s-current','err','Kelebihan Beban');
+
+  if(d.power<=1000)setStatus('s-power','ok','Efisien');
+  else if(d.power<=1500)setStatus('s-power','warn','Tinggi');
+  else setStatus('s-power','err','Terlalu Tinggi');
+
+  setStatus('s-energy','ok',d.energy_kwh.toFixed(1)+' kWh');
+
+  if(d.frequency>=49.5&&d.frequency<=50.5)setStatus('s-freq','ok','Stabil');
+  else setStatus('s-freq','warn','Tidak Stabil');
+
+  if(d.power_factor>=0.95)setStatus('s-pf','ok','Baik');
+  else if(d.power_factor>=0.80)setStatus('s-pf','warn','Cukup');
+  else setStatus('s-pf','err','Buruk');
+}
+
+function getDummySensor(){
+  if(dummyTDSNaik){dummyTDS+=8;if(dummyTDS>=TDS_MAX+80)dummyTDSNaik=false;}
+  else{dummyTDS-=8;if(dummyTDS<=TDS_MIN-80)dummyTDSNaik=true;}
+  const t=Date.now()/1000;
+  return{
+    sensor:{ph:6.2+Math.sin(t/8)*.4,tds_ppm:dummyTDS,jarak_cm:15+Math.sin(t/10)*3,suhu_air_c:24+Math.sin(t/15)*1.5,cahaya_lux:800+Math.sin(t/6)*200,dht_suhu_c:28+Math.sin(t/12)*2.5,dht_humidity:65+Math.sin(t/9)*5},
+    relay:{ch1:relays[0],ch2:relays[1],ch3:relays[2],ch4:relays[3]}
+  };
+}
+
+function getDummyPzem(){
+  const t=Date.now()/1000;
+  return{
+    voltage:220+Math.sin(t/7)*.8,
+    current:1.2+Math.sin(t/5)*.4,
+    power:220*(1.2+Math.sin(t/5)*.4)*(0.93+Math.sin(t/11)*.03),
+    energy_kwh:0.3+t/36000,
+    frequency:50+Math.sin(t/3)*.1,
+    power_factor:0.94+Math.sin(t/9)*.03
+  };
+}
+
+function runAutoLogic(s){
+  if(mode!=='auto')return;
+  relays[0]=true;
+  const now=Date.now();
+  if(!dummyDosing){if(s.tds_ppm<TDS_MIN&&s.tds_ppm>0){relays[1]=true;dummyDosing=true;dummyDosingStart=now;}}
+  else{if(now-dummyDosingStart>=5000||s.tds_ppm>=TDS_MAX){relays[1]=false;dummyDosing=false;}}
+  if(s.dht_suhu_c>KIPAS_ON&&!relays[2])relays[2]=true;
+  if(s.dht_suhu_c<KIPAS_OFF&&relays[2])relays[2]=false;
+}
+
+function renderSensor(s){
+  const set=(id,v,d)=>document.getElementById(id).textContent=v.toFixed(d);
+  set('v-ph',s.ph,2);set('v-tds',s.tds_ppm,0);set('v-jarak',s.jarak_cm,1);
+  set('v-suhu-air',s.suhu_air_c,2);set('v-cahaya',s.cahaya_lux,0);
+  set('v-dht-suhu',s.dht_suhu_c,2);set('v-dht-hum',s.dht_humidity,2);
+  [['b-ph',(s.ph/14)*100],['b-tds',Math.min((s.tds_ppm/2000)*100,100)],
+   ['b-jarak',Math.min((s.jarak_cm/50)*100,100)],['b-suhu-air',Math.min(((s.suhu_air_c-10)/40)*100,100)],
+   ['b-cahaya',Math.min((s.cahaya_lux/2000)*100,100)],['b-dht-suhu',Math.min(((s.dht_suhu_c-10)/40)*100,100)],
+   ['b-dht-hum',Math.min(s.dht_humidity,100)]].forEach(([id,w])=>{const el=document.getElementById(id);if(el)el.style.width=Math.max(0,w).toFixed(1)+'%'});
+}
+
+function renderRelay(){
+  relays.forEach((on,i)=>{
+    const n=i+1;
+    document.getElementById('icon-r'+n).className='relay-icon '+(on?'on':'off');
+    const badge=document.getElementById('badge-r'+n);badge.className='relay-badge '+(on?'on':'off');badge.textContent=on?'ON':'OFF';
+    document.getElementById('card-r'+n).className='relay-card'+(on?' relay-on':'');
+    document.getElementById('chk-r'+n).checked=on;
+    document.getElementById('lbl-r'+n).className='relay-toggle'+(mode==='auto'?' disabled':'');
+  });
+}
+
+function renderAlerts(s){
+  const alerts=[];
+  if(s.tds_ppm<TDS_MIN)alerts.push({type:'warn',msg:`TDS ${s.tds_ppm.toFixed(0)} ppm — di bawah minimum (${TDS_MIN} ppm), dosing nutrisi aktif`});
+  if(s.tds_ppm>TDS_MAX)alerts.push({type:'warn',msg:`TDS ${s.tds_ppm.toFixed(0)} ppm — di atas maksimum (${TDS_MAX} ppm)`});
+  if(s.dht_suhu_c>KIPAS_ON)alerts.push({type:'warn',msg:`Suhu udara ${s.dht_suhu_c.toFixed(1)}°C — kipas ventilasi menyala otomatis`});
+  if(s.ph<5.5)alerts.push({type:'err',msg:`pH ${s.ph.toFixed(2)} — terlalu asam, periksa larutan nutrisi`});
+  if(s.ph>7.0)alerts.push({type:'err',msg:`pH ${s.ph.toFixed(2)} — terlalu basa, sesuaikan pH larutan`});
+  if(!alerts.length)alerts.push({type:'ok',msg:'Semua parameter dalam kondisi normal'});
+  const icons={warn:'alert-triangle',ok:'circle-check',err:'alert-circle'};
+  document.getElementById('alert-area').innerHTML=alerts.map(a=>`<div class="alert ${a.type}"><i class="ti ti-${icons[a.type]}"></i> ${a.msg}</div>`).join('');
+}
+
+async function fetchFirebase(){
+  try{const r=await fetch(`${FIREBASE_HOST}/.json?auth=${FIREBASE_AUTH}`);if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.json();}
+  catch(e){console.error('[Firebase]',e);return null;}
+}
+
+async function fetchPzem(){
+  try{const r=await fetch(`${FIREBASE_HOST}/pzem_data.json?auth=${FIREBASE_AUTH}`);if(!r.ok)throw new Error;return await r.json();}
+  catch(e){return null;}
+}
+
+async function pushMode(){
+  if(DUMMY_MODE)return;
+  try{await fetch(`${FIREBASE_HOST}/relay/mode_otomatis.json?auth=${FIREBASE_AUTH}`,{method:'PUT',body:mode==='auto'?'true':'false'});}catch(e){}
+}
+
+async function pushRelay(idx,val){
+  if(DUMMY_MODE)return;
+  const keys=['ch1','ch2','ch3','ch4'];
+  try{await fetch(`${FIREBASE_HOST}/relay/${keys[idx]}.json?auth=${FIREBASE_AUTH}`,{method:'PUT',body:val?'true':'false'});}catch(e){}
+}
+
+let chartTick=0;
+async function mainLoop(){
+  let data,pzem;
+  if(DUMMY_MODE){
+    data=getDummySensor();pzem=getDummyPzem();
+  } else {
+    const raw=await fetchFirebase();
+    if(!raw||!raw.sensor)return;
+    data=raw;
+    if(raw.relay?.mode_otomatis!==undefined){mode=raw.relay.mode_otomatis?'auto':'manual';updateModeUI();}
+    if(mode==='manual'&&raw.relay){relays[0]=!!raw.relay.ch1;relays[1]=!!raw.relay.ch2;relays[2]=!!raw.relay.ch3;relays[3]=!!raw.relay.ch4;}
+    const rawPzem=await fetchPzem();
+    pzem=rawPzem||getDummyPzem();
+  }
+  const s=data.sensor;
+  const prev=[...relays];
+  runAutoLogic(s);
+  if(mode==='auto')relays.forEach((v,i)=>{if(v!==prev[i])pushRelay(i,v);});
+  renderSensor(s);renderRelay();renderAlerts(s);
+  pzemData=pzem;
+  renderPzem(pzem);
+  chartTick++;
+  if(chartTick%5===0)updateChartData(pzem.power);
+  updateCostCalc();
+  lastRefreshTime=Date.now();
+}
+
+function updateClock(){
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  document.getElementById('v-tanggal').textContent=`${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()}`;
+  document.getElementById('v-waktu').textContent=`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('v-refresh').textContent=`Refresh: ${((Date.now()-lastRefreshTime)/1000).toFixed(1)}s lalu`;
+}
+
+function setMode(m){
+  mode=m;
+  if(m==='auto')dummyDosing=false;
+  if(m==='manual'){relays=[false,false,false,false];relays.forEach((v,i)=>pushRelay(i,v));}
+  updateModeUI();pushMode();
+}
+function updateModeUI(){
+  document.getElementById('btn-auto').className='mode-btn'+(mode==='auto'?' active-auto':'');
+  document.getElementById('btn-manual').className='mode-btn'+(mode==='manual'?' active-manual':'');
+  document.getElementById('mode-info-text').innerHTML=mode==='auto'?'Mode <b>Otomatis</b>: Relay dikendalikan sistem berdasarkan nilai sensor. Tombol relay dinonaktifkan.':'Mode <b>Manual</b>: Anda dapat menyalakan/mematikan setiap relay secara langsung.';
+  renderRelay();
+}
+function toggleRelay(idx,val){if(mode==='auto')return;relays[idx]=val;renderRelay();pushRelay(idx,val);}
+
+function switchTab(tab){
+  const isFruit=tab==='fruit';
+  document.getElementById('panel-fruit').style.display=isFruit?'':'none';
+  document.getElementById('panel-disease').style.display=!isFruit?'':'none';
+  document.getElementById('tab-fruit').className='ai-tab'+(isFruit?' active-fruit':'');
+  document.getElementById('tab-disease').className='ai-tab'+(!isFruit?' active-disease':'');
+}
+
+function handleDrag(e,tab){e.preventDefault();document.getElementById('upload-'+tab).classList.add('dragover');}
+function handleDragLeave(e,tab){document.getElementById('upload-'+tab).classList.remove('dragover');}
+function handleDrop(e,tab){e.preventDefault();document.getElementById('upload-'+tab).classList.remove('dragover');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadImage(f,tab);}
+function handleFile(e,tab){const f=e.target.files[0];if(f)loadImage(f,tab);}
+
+function loadImage(file,tab){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const dataURL=e.target.result,base64=dataURL.split(',')[1];
+    aiState[tab].file=file;aiState[tab].base64=base64;
+    const img=document.getElementById('img-'+tab);img.src=dataURL;
+    img.onload=()=>{aiState[tab].naturalW=img.naturalWidth;aiState[tab].naturalH=img.naturalHeight;};
+    aiState[tab].imgEl=img;
+    document.getElementById('upload-'+tab).style.display='none';
+    document.getElementById('preview-'+tab).style.display='block';
+    document.getElementById('btn-'+tab).disabled=false;
+    document.getElementById('result-'+tab).innerHTML='';clearCanvas(tab);
+  };reader.readAsDataURL(file);
+}
+function clearImage(tab){
+  aiState[tab].file=null;aiState[tab].base64=null;
+  document.getElementById('img-'+tab).src='';
+  document.getElementById('upload-'+tab).style.display='';
+  document.getElementById('preview-'+tab).style.display='none';
+  document.getElementById('btn-'+tab).disabled=true;
+  document.getElementById('result-'+tab).innerHTML='';clearCanvas(tab);
+  document.querySelectorAll('#upload-'+tab+' input[type=file]').forEach(i=>i.value='');
+}
+function clearCanvas(tab){const c=document.getElementById('canvas-'+tab);c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function drawBoxes(tab,preds){
+  const img=document.getElementById('img-'+tab),canvas=document.getElementById('canvas-'+tab);
+  const dW=img.clientWidth,dH=img.clientHeight;canvas.width=dW;canvas.height=dH;
+  const nW=aiState[tab].naturalW||img.naturalWidth,nH=aiState[tab].naturalH||img.naturalHeight;
+  const sx=dW/nW,sy=dH/nH,ctx=canvas.getContext('2d');ctx.clearRect(0,0,dW,dH);
+  const colors=['#1D9E75','#378ADD','#D85A30','#7F77DD','#BA7517','#D4537E'];
+  preds.forEach((p,idx)=>{
+    const color=colors[idx%colors.length];
+    const x=(p.x-p.width/2)*sx,y=(p.y-p.height/2)*sy,w=p.width*sx,h=p.height*sy;
+    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=color+'cc';ctx.fillRect(x,y-20,Math.min(w,200),20);
+    ctx.fillStyle='white';ctx.font='bold 11px sans-serif';ctx.fillText(`${p.class} ${(p.confidence*100).toFixed(0)}%`,x+5,y-5);
+  });
+}
+
+async function detect(tab){
+  const state=aiState[tab];if(!state.base64)return;
+  const btn=document.getElementById('btn-'+tab),spin=document.getElementById('spin-'+tab),ico=document.getElementById('ico-'+tab),res=document.getElementById('result-'+tab);
+  btn.disabled=true;spin.style.display='block';ico.style.display='none';res.innerHTML='';
+  const apiUrl=tab==='fruit'?API_FRUIT:API_DISEASE;
+  try{
+    const response=await fetch(`${apiUrl}?api_key=${ROBOFLOW_KEY}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:state.base64});
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();const preds=data.predictions||[];
+    if(preds.length>0)setTimeout(()=>drawBoxes(tab,preds),100);else clearCanvas(tab);
+    res.innerHTML=renderResult(tab,preds,data);
+  }catch(e){clearCanvas(tab);res.innerHTML=`<div class="error-box"><i class="ti ti-wifi-off"></i> Gagal menghubungi server Roboflow. Periksa koneksi internet atau API key.<br><small style="margin-top:4px;display:block;opacity:.7">${e.message}</small></div>`;}
+  btn.disabled=false;spin.style.display='none';ico.style.display='';
+}
+
+function confClass(c){return c>=.75?'conf-high':c>=.45?'conf-mid':'conf-low'}
+function barColor(c){return c>=.75?'#1D9E75':c>=.45?'#BA7517':'#E24B4A'}
+
+function renderResult(tab,preds,data){
+  if(!preds.length)return`<div class="result-area"><div class="no-result"><i class="ti ti-mood-empty" style="font-size:32px;color:var(--text3)"></i><span>Tidak ada objek terdeteksi. Coba dengan foto yang lebih jelas.</span></div></div>`;
+  const top=preds.reduce((a,b)=>a.confidence>b.confidence?a:b);
+  let summary='',summaryClass='';
+  if(tab==='fruit'){const cls=(top.class||'').toLowerCase();if(cls.includes('matang')||cls.includes('ripe')){summary='🍈 Buah Matang';summaryClass='matang';}else if(cls.includes('belum')||cls.includes('unripe')){summary='🟡 Belum Matang';summaryClass='belum';}else{summary='🍈 '+top.class;summaryClass='tidak-diketahui';}}
+  else{const cls=(top.class||'').toLowerCase();if(cls.includes('sehat')||cls.includes('healthy')){summary='✅ Daun Sehat';summaryClass='sehat';}else{summary='⚠️ '+top.class;summaryClass='sakit';}}
+  const sorted=[...preds].sort((a,b)=>b.confidence-a.confidence);
+  const rows=sorted.map(p=>`<div class="result-item"><div class="result-class">${p.class}</div><div class="result-bar-wrap"><div class="result-bar"><div class="result-bar-fill" style="width:${(p.confidence*100).toFixed(1)}%;background:${barColor(p.confidence)}"></div></div></div><div class="result-conf ${confClass(p.confidence)}">${(p.confidence*100).toFixed(1)}%</div></div>`).join('');
+  const imgInfo=data.image?`<div style="font-size:11px;color:var(--text3);margin-top:8px">Resolusi: ${data.image.width}×${data.image.height}px &nbsp;|&nbsp; Objek terdeteksi: ${preds.length}</div>`:'';
+  return`<div class="result-area"><div class="result-box"><div style="margin-bottom:10px"><span class="summary-badge ${summaryClass}">${summary}</span></div><div class="result-header">Semua Deteksi (${preds.length} objek)</div>${rows}${imgInfo}</div></div>`;
+}
+
+initChart();
+mainLoop();
+setInterval(mainLoop,5000);
+setInterval(updateClock,500);
+</script>
